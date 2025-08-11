@@ -1,0 +1,87 @@
+using System;
+
+// 1. Single Inheritance
+class Parent
+{
+	public void ShowParent() => Console.WriteLine("Single: Parent method");
+}
+
+class Child : Parent
+{
+	public void ShowChild() => Console.WriteLine("Single: Child method");
+}
+
+// 2. Multilevel Inheritance
+class GrandChild : Child
+{
+	public void ShowGrandChild() => Console.WriteLine("Multilevel: GrandChild method");
+}
+
+// 3. Hierarchical Inheritance
+class AnotherChild : Parent
+{
+	public void ShowAnotherChild() => Console.WriteLine("Hierarchical: AnotherChild method");
+}
+
+// 4. Multiple Inheritance (via interfaces)
+interface IA { void MethodA(); }
+interface IB { void MethodB(); }
+class Multiple : IA, IB
+{
+	public void MethodA() => Console.WriteLine("Multiple: Interface A method");
+	public void MethodB() => Console.WriteLine("Multiple: Interface B method");
+}
+
+class Program
+{
+	static void Main()
+	{
+		// Single
+		Child c = new Child();
+		c.ShowParent();
+		c.ShowChild();
+
+		// Multilevel
+		GrandChild gc = new GrandChild();
+		gc.ShowParent();
+		gc.ShowChild();
+		gc.ShowGrandChild();
+
+		// Hierarchical
+		AnotherChild ac = new AnotherChild();
+		ac.ShowParent();
+		ac.ShowAnotherChild();
+
+		// Multiple via interfaces
+		Multiple m = new Multiple();
+		m.MethodA();
+		m.MethodB();
+	}
+}
+//encapsulation 
+using System;
+
+class Account
+{
+	private double balance; // hidden data
+
+	public void Deposit(double amount) // controlled access
+	{
+		if (amount > 0) balance += amount;
+	}
+
+	public double GetBalance() // read-only access
+	{
+		return balance;
+	}
+}
+
+class Program
+{
+	static void Main()
+	{
+		Account acc = new Account();
+		acc.Deposit(500);
+		Console.WriteLine("Balance: " + acc.GetBalance());
+	}
+}
